@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>Sana özel sorular ❤️</title>
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.box {
+    background: rgba(255,255,255,0.95);
+    padding: 30px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.3);
+    width: 340px;
+    transition: all 0.3s ease;
+}
+
+button {
+    font-size: 18px;
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform 0.2s ease;
+}
+button:hover { transform: scale(1.1); }
+.yes { background: #ff3366; color: white; }
+.no { background: gray; color: white; }
+
+.heart {
+    position: absolute;
+    color: #ff3366;
+    animation: float linear infinite;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+@keyframes float {
+    0% { transform: translateY(100vh) scale(0.5) rotate(0deg); opacity: 0.8; }
+    50% { transform: translateY(50vh) scale(1) rotate(180deg); opacity: 1; }
+    100% { transform: translateY(-10vh) scale(0.3) rotate(360deg); opacity: 0; }
+}
+</style>
+</head>
+<body>
+
+<div class="box" id="box">
+<h2 id="question">Sana bir şey sorabilir miyim? ❤️</h2>
+<button class="yes" onclick="answer('Evet')">Evet</button>
+<button class="no" onclick="answer('Hayır')">Hayır</button>
+</div>
+
+<script>
+let questions = [
+"Şu an gülümsüyor musun? 😊",
+"Benimle konuşmak hoşuna gidiyor mu? ✨",
+"Benimle buluşma fikri seni heyecanlandırıyor mu? 💫",
+"Beni daha yakından tanımak ister misin? 🤍",
+"Benimle çıkmak ister misin? ❤️"
+];
+
+let noMessages = [
+"Emin misin? 😌",
+"Son kararın mı? 🥺",
+"Dürüst olduğun için teşekkür ederim 🤍"
+];
+
+let index = 0;
+let noIndex = 0;
+let answers = []; // Tüm cevaplar buraya kaydedilecek
+
+function answer(ans){
+    let box = document.getElementById("box");
+    box.style.transform = "scale(1.05)";
+    box.style.backgroundColor = `rgba(255, 255, 255, ${0.9 + Math.random()*0.1})`;
+    setTimeout(()=>{ box.style.transform = "scale(1)"; }, 200);
+
+    if(ans === 'Evet'){
+        answers.push(ans);
+        noIndex = 0;
+        index++;
+        if(index < questions.length){
+            document.getElementById("question").innerText = questions[index];
+        } else {
+            // Son soru tıklandı, WhatsApp mesajını aç
+            let phone = "436766508163"; // senin numaran
+            let message = "Kızın cevapları:\n";
+            for(let i=0;i<questions.length;i++){
+                message += `${i+1}. ${questions[i]} -> ${answers[i]}\n`;
+            }
+            let text = encodeURIComponent(message);
+            window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+            document.body.innerHTML = "<h1 style='color:white;'>Tüm cevapları aldım ❤️</h1>";
+        }
+    } else { // Hayır tıklaması
+        answers.push(ans); // Hayır cevabı da kaydediliyor
+        if(noIndex < noMessages.length){
+            document.getElementById("question").innerText = noMessages[noIndex];
+            noIndex++;
+        } else {
+            // Hayır 3 kez sorulduktan sonra bir sonraki soruya geç
+            noIndex = 0;
+            index++;
+            if(index < questions.length){
+                document.getElementById("question").innerText = questions[index];
+            } else {
+                let phone = "436766508163"; 
+                let message = "Kızın cevapları:\n";
+                for(let i=0;i<questions.length;i++){
+                    message += `${i+1}. ${questions[i]} -> ${answers[i]}\n`;
+                }
+                let text = encodeURIComponent(message);
+                window.open(`https://wa.me/${phone}?text=${text}`, "_blank");
+                document.body.innerHTML = "<h1 style='color:white;'>Tüm cevapları aldım ❤️</h1>";
+            }
+        }
+    }
+}
+
+/* uçan kalpler animasyonu */
+setInterval(()=>{
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML="❤️";
+    heart.style.left = Math.random()*100+"vw";
+    heart.style.fontSize = (Math.random()*25+15)+"px";
+    heart.style.animationDuration = (Math.random()*3 + 4)+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+},150);
+</script>
+
+</body>
+</html>
